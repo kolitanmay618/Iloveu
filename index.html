@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Isha ❤️</title>
+  <style>
+    :root {
+      --primary: #ff3366;
+      --accent: #ff758c;
+      --gold: #f6d365;
+      --bg: radial-gradient(circle at center, #26091c 0%, #0d020a 100%);
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.15);
+      --glow: rgba(255, 51, 102, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating background items */
+    .bg-particle {
+      position: absolute;
+      bottom: -10vh;
+      color: rgba(255, 117, 140, 0.25);
+      animation: rise linear infinite;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-115vh) scale(1.2) rotate(360deg); opacity: 0; }
+    }
+
+    .slider-container {
+      position: relative;
+      width: 92%;
+      max-width: 440px;
+      height: 620px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+
+    .slides-wrapper {
+      position: relative;
+      width: 100%;
+      height: 480px;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Shared Typography */
+    .slide h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .slide h2 span {
+      color: var(--accent);
+    }
+
+    .slide p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+      max-width: 320px;
+    }
+
+    /* Interactive Slide 1: Envelope & Letter */
+    .envelope-wrapper {
+      position: relative;
+      width: 140px;
+      height: 100px;
+      background: #c92a4e;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    .envelope-wrapper:hover {
+      transform: scale(1.05);
+    }
+
+    .envelope-stamp {
+      font-size: 2.2rem;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    .letter-popup {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 90%;
+      background: #fff8f0;
+      color: #2b0b1e;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 20;
+    }
+
+    .letter-popup.open {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .letter-popup h3 {
+      font-size: 1.2rem;
+      color: #ff3366;
+      margin-bottom: 8px;
+    }
+
+    .letter-popup p {
+      color: #333;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .close-letter-btn {
+      margin-top: 14px;
+      padding: 6px 16px;
+      background: #ff3366;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Interactive Slide 2: Love Meter */
+    .meter-box {
+      width: 100%;
+      padding: 0 20px;
+      margin: 20px 0;
+    }
+
+    .meter-progress-bar {
+      width: 100%;
+      height: 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #ff758c, #ff3366);
+      transition: width 0.3s ease;
+      box-shadow: 0 0 15px var(--primary);
+    }
+
+    .meter-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .meter-btn {
+      padding: 10px 22px;
+      background: var(--primary);
+      border: none;
+      color: #fff;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 15px var(--glow);
+      transition: 0.2s;
+    }
+
+    .meter-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Interactive Slide 3: Memory Tap Cards */
+    .reason-box {
+      width: 100%;
+      min-height: 110px;
+      background: rgba(255,255,255,0.08);
+      border: 1px dashed rgba(255,117,140,0.5);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      margin: 18px 0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .reason-box:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* Interactive Slide 4: Wish Star */
+    .star-icon {
+      font-size: 3.5rem;
+      cursor: pointer;
+      margin-bottom: 15px;
+      transition: transform 0.4s ease;
+      user-select: none;
+    }
+
+    .star-icon.spinning {
+      transform: rotate(360deg) scale(1.2);
+    }
+
+    /* Interactive Slide 5: Compliment Generator */
+    .compliment-tag {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin: 16px 0;
+      min-height: 30px;
+    }
+
+    /* Final Slide 6: Heartbeat Button */
+    .heart-btn {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff3366, #b01b40);
+      border: none;
+      font-size: 2.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0;
+      box-shadow: 0 0 25px var(--glow);
+      animation: heartbeat 1.6s infinite ease-in-out;
+      transition: transform 0.1s;
+    }
+
+    .heart-btn:active {
+      transform: scale(0.85);
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px var(--glow); }
+      50% { transform: scale(1.1); box-shadow: 0 0 35px var(--primary); }
+    }
+
+    /* Navigation Controls */
+    .controls {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary);
+      border-color: transparent;
+      transform: scale(1.08);
+    }
+
+    .dots-container {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 10px;
+      background: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Background Particles -->
+  <div id="particle-bg"></div>
+
+  <div class="slider-container">
+    <div class="slides-wrapper">
+      
+      <!-- Slide 1: Interactive Love Letter -->
+      <div class="slide active">
+        <div class="envelope-wrapper" onclick="toggleLetter(true)">
+          <div class="envelope-stamp">💌</div>
+        </div>
+        <h2>A Letter for <span>Isha</span></h2>
+        <p>You received a sealed envelope. Tap it to open your message.</p>
+
+        <div class="letter-popup" id="letterPopup">
+          <h3>Dear Isha,</h3>
+          <p>Out of all the people in the universe, having you in my life is my favorite thing. Every moment with you feels special.</p>
+          <button class="close-letter-btn" onclick="toggleLetter(false)">Close & Keep Safe 🌸</button>
+        </div>
+      </div>
+
+      <!-- Slide 2: Interactive Love Meter -->
+      <div class="slide">
+        <h2>The <span>Love-o-Meter</span></h2>
+        <p>Let's calculate how much love is in the air right now.</p>
+        
+        <div class="meter-box">
+          <div class="meter-text" id="meterScore">10%</div>
+          <div class="meter-progress-bar">
+            <div class="meter-fill" id="meterBar"></div>
+          </div>
+          <button class="meter-btn" onclick="boostLove()">Tap to Charge ❤️</button>
+        </div>
+        <p id="meterMessage" style="font-size: 0.85rem; color: var(--gold); min-height: 20px;"></p>
+      </div>
+
+      <!-- Slide 3: Reason Generator / Cards -->
+      <div class="slide">
+        <h2>Reasons I Adore <span>You</span></h2>
+        <p>Tap the card below to reveal a new reason:</p>
+        
+        <div class="reason-box" onclick="nextReason()">
+          <p id="reasonText" style="font-style: italic; color: #fff;">"Your laugh makes my whole day instantly better."</p>
+        </div>
+        <p style="font-size: 0.8rem; opacity: 0.6;">(Tap card to refresh ✨)</p>
+      </div>
+
+      <!-- Slide 4: Make a Wish Star -->
+      <div class="slide">
+        <div class="star-icon" id="wishStar" onclick="spinStar()">⭐</div>
+        <h2>Make a <span>Wish</span></h2>
+        <p>Close your eyes, make a wish, and tap the golden star above.</p>
+        <p id="wishStatus" style="font-size: 0.85rem; color: var(--accent); margin-top: 10px;"></p>
+      </div>
+
+      <!-- Slide 5: Compliment Roulette -->
+      <div class="slide">
+        <h2>Just a <span>Reminder</span></h2>
+        <p>In case nobody told you today:</p>
+        <div class="compliment-tag" id="complimentText">You are genuinely irreplaceable.</div>
+        <button class="meter-btn" onclick="nextCompliment()" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);">Another One 💫</button>
+      </div>
+
+      <!-- Slide 6: Final Confession -->
+      <div class="slide">
+        <button class="heart-btn" onclick="triggerHeartBurst(event)">❤️</button>
+        <h2>I Love You, <span>Isha</span></h2>
+        <p>Tap the heart for an explosion of love!</p>
+      </div>
+
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="controls">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous">❮</button>
+      <div class="dots-container" id="dots"></div>
+      <button class="nav-btn" id="nextBtn" aria-label="Next">❯</button>
+    </div>
+  </div>
+
+  <script>
+    // Slider Logic
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dots');
+    let currentIndex = 0;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('div');
+      dot.className = `dot ${idx === 0 ? 'active' : ''}`;
+      dot.onclick = () => showSlide(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(idx) {
+      slides[currentIndex].classList.remove('active');
+      dots[currentIndex].classList.remove('active');
+      
+      currentIndex = idx;
+      
+      slides[currentIndex].classList.add('active');
+      dots[currentIndex].classList.add('active');
+    }
+
+    nextBtn.onclick = () => showSlide((currentIndex + 1) % slides.length);
+    prevBtn.onclick = () => showSlide((currentIndex - 1 + slides.length) % slides.length);
+
+    // Slide 1: Letter Logic
+    function toggleLetter(open) {
+      const popup = document.getElementById('letterPopup');
+      if (open) popup.classList.add('open');
+      else popup.classList.remove('open');
+    }
+
+    // Slide 2: Love Meter Logic
+    let loveLevel = 10;
+    function boostLove() {
+      if (loveLevel < 100) {
+        loveLevel += 20;
+      } else {
+        loveLevel = 999999;
+      }
+
+      const bar = document.getElementById('meterBar');
+      const score = document.getElementById('meterScore');
+      const msg = document.getElementById('meterMessage');
+
+      if (loveLevel <= 100) {
+        bar.style.width = loveLevel + '%';
+        score.innerText = loveLevel + '%';
+        msg.innerText = "Charging affection levels... 🔋";
+      } else {
+        bar.style.width = '100%';
+        score.innerText = "∞ INFINITE %";
+        msg.innerText = "Error: Too much love to measure! ❤️‍🔥";
+      }
+    }
+
+    // Slide 3: Reasons Rotation
+    const reasons = [
+      '"Your laugh makes my whole day instantly better."',
+      '"You bring calmness and joy wherever you go."',
+      '"The gentle way you care about the smallest details."',
+      '"You make even ordinary days feel like adventures."',
+      '"Simply because you are uniquely, wonderfully you."'
+    ];
+    let reasonIdx = 0;
+    function nextReason() {
+      reasonIdx = (reasonIdx + 1) % reasons.length;
+      document.getElementById('reasonText').innerText = reasons[reasonIdx];
+    }
+
+    // Slide 4: Star Wish Logic
+    function spinStar() {
+      const star = document.getElementById('wishStar');
+      const status = document.getElementById('wishStatus');
+      star.classList.add('spinning');
+      status.innerText = "Sending wish straight to the stars... ✨";
+      setTimeout(() => {
+        star.classList.remove('spinning');
+        status.innerText = "Wish delivered & sealed with love! 💖";
+      }, 700);
+    }
+
+    // Slide 5: Compliments Rotation
+    const compliments = [
+      "You are genuinely irreplaceable.",
+      "Your vibe lights up the whole room.",
+      "You are smarter and kinder than you realize.",
+      "The world is noticeably sweeter with you in it."
+    ];
+    let compIdx = 0;
+    function nextCompliment() {
+      compIdx = (compIdx + 1) % compliments.length;
+      document.getElementById('complimentText').innerText = compliments[compIdx];
+    }
+
+    // Slide 6: Heart Burst Particle Animation
+    function triggerHeartBurst(e) {
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.innerText = ['❤️', '💖', '✨', '🌸', '💕'][Math.floor(Math.random() * 5)];
+        heart.style.position = 'fixed';
+        heart.style.left = e.clientX + 'px';
+        heart.style.top = e.clientY + 'px';
+        heart.style.fontSize = '22px';
+        heart.style.pointerEvents = 'none';
+        heart.style.transition = 'all 1s ease-out';
+        heart.style.zIndex = '100';
+
+        document.body.appendChild(heart);
+
+        const destX = (Math.random() - 0.5) * 350;
+        const destY = (Math.random() - 0.5) * 350;
+
+        setTimeout(() => {
+          heart.style.transform = `translate(${destX}px, ${destY}px) scale(0)`;
+          heart.style.opacity = '0';
+        }, 20);
+
+        setTimeout(() => heart.remove(), 1000);
+      }
+    }
+
+    // Background Particle Generator
+    const bgContainer = document.getElementById('particle-bg');
+    const icons = ['❤️', '✨', '💖', '🌸', '💫'];
+
+    function createBgParticle() {
+      const el = document.createElement('div');
+      el.className = 'bg-particle';
+      el.innerText = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      el.style.fontSize = (Math.random() * 12 + 14) + 'px';
+      
+      bgContainer.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }
+    setInterval(createBgParticle, 450);
+  </script>
+</body>
+  </html>
+  
